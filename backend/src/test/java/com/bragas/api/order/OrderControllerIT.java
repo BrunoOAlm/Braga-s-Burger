@@ -237,15 +237,15 @@ class OrderControllerIT {
     }
 
     @Test
-    void getByDisplayId() throws Exception {
+    void byDisplayIdEndpointIsNotExposed() throws Exception {
+        // displayId é sequencial (#0000–#9999): expor busca pública vazaria PII por enumeração.
         String created = mvc.perform(post("/api/v1/orders").contentType("application/json").content(VALID_DELIVERY))
             .andReturn().getResponse().getContentAsString();
-        String display = mapper.readTree(created).get("displayId").asText();
-        String digitsOnly = display.substring(1); // tira o '#' (caractere de fragmento na URL)
+        String digitsOnly = mapper.readTree(created).get("displayId").asText().substring(1);
 
         mvc.perform(get("/api/v1/orders/by-display/" + digitsOnly))
-            .andExpect(status().isOk())
-            .andExpect(jsonPath("$.displayId").value(display));
+            .andExpect(status().isNotFound())
+            .andExpect(content().string(not(containsString("customer"))));
     }
 
     @Test

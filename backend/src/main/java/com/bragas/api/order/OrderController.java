@@ -30,10 +30,4 @@ public class OrderController {
     public OrderResponse getById(@PathVariable String id) {
         return OrderResponse.from(service.findById(id));
     }
-
-    @GetMapping("/by-display/{displayId}")
-    public OrderResponse getByDisplayId(@PathVariable String displayId) {
-        String normalized = displayId.startsWith("#") ? displayId : "#" + displayId;
-        return OrderResponse.from(service.findByDisplayId(normalized));
-    }
 }
