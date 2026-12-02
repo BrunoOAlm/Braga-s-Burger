@@ -86,7 +86,7 @@ Detalhes técnicos de cada sub-projeto em [`docs/superpowers/specs/`](./docs/sup
 ✅ 162 testes backend (JUnit 5 + Testcontainers)
 ✅ 270 testes frontend (Vitest + Testing Library)
 ✅ 8 migrations Flyway
-✅ 84 produtos + 7 categorias seedados
+✅ 83 produtos + 7 categorias seedados
 ✅ 39 bairros de delivery configurados
 ✅ Build de produção: 15 rotas estáticas
 ```
