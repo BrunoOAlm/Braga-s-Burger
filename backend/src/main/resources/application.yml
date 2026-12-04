@@ -52,7 +52,6 @@ app:
     averagePrepTime: 25
     openingHours:
       sun: { open: "18:00", close: "00:00" }
-      mon: { open: "00:00", close: "23:59" }
       tue: { open: "18:00", close: "23:40" }
       wed: { open: "18:00", close: "23:40" }
       thu: { open: "18:00", close: "23:40" }

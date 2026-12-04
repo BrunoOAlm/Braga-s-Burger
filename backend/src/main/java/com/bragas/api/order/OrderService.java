@@ -181,11 +181,6 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
-    public Order findByDisplayId(String displayId) {
-        return repo.findByDisplayId(displayId).orElseThrow(() -> new OrderNotFoundException(displayId));
-    }
-
-    @Transactional(readOnly = true)
     public Page<Order> searchByStatus(Set<OrderStatus> statuses, Pageable pageable) {
         return repo.findByStatusInOrderByCreatedAtDesc(statuses, pageable);
     }

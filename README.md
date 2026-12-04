@@ -26,10 +26,10 @@ Construído de forma incremental em **6 sub-projetos**, cada um com spec, plano 
 |---|---|
 | **Frontend** | Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Framer Motion · Zustand · Embla Carousel |
 | **Backend** | Spring Boot 4 · Java 21 LTS · Gradle Kotlin DSL · Spring Security + JWT · Flyway · Bucket4j (rate limit) |
-| **Banco** | PostgreSQL 16 · Schema normalizado com migrations versionadas (V1–V6) |
+| **Banco** | PostgreSQL 16 · Schema normalizado com migrations versionadas (V1–V8) |
 | **E-mail** | Brevo (SMTP transacional) · Spring Mail `@Async` |
 | **Infra prod** | Vercel (frontend) · Render Free (backend Docker) · Neon (Postgres us-east-1) · UptimeRobot (keep-alive) |
-| **Testes** | Vitest + Testing Library (front) · JUnit 5 + Testcontainers (back) — **427 testes verdes** |
+| **Testes** | Vitest + Testing Library (front) · JUnit 5 + Testcontainers (back) — **432 testes verdes** |
 
 ## Arquitetura em produção
 
@@ -74,7 +74,7 @@ Detalhes técnicos de cada sub-projeto em [`docs/superpowers/specs/`](./docs/sup
 - **Cookies cross-environment funcionando no Safari** — Vercel rewrite torna o backend "same-origin" do ponto de vista do browser, eliminando dor de cabeça com `SameSite=None`.
 - **Rate limiting com Bucket4j** — `/auth/*` 5/min, `/coupons/validate` 60/min, `/admin/**` 30/min. Servlet filter escreve 429 direto (bypass do `@ControllerAdvice` por design).
 - **Auth dupla isolada** — cliente (`bb_session`) e admin (`bb_admin`) coexistem; teste de integração `CrossCookieIsolationIT` garante que um não autentica como o outro.
-- **Migrations Flyway versionadas** — V1 base, V2 users, V3 orders.user_id, V4 categories+products+coupons, V5 admin_users, V6 remove seed legacy.
+- **Migrations Flyway versionadas** — V1 base, V2 users, V3 orders.user_id, V4 categories+products+coupons, V5 admin_users, V6 remove seed legacy, V7 bebidas/molhos + fotos, V8 fotos (tábua vegana, Coca Zero 600).
 - **Bootstrap admin com hash em runtime** — `passwordEncoder.encode()` na inicialização, validação de formato bcrypt no startup com fail-fast, evita comprometer hash em variável de ambiente.
 - **Server Components consumindo API com ISR** — `app/page.tsx` é async RSC com `revalidate: 300`, com degradação graciosa (try/catch silencia para preservar marketing mesmo se backend cair).
 - **Audit log com actor** — todas as mutações admin registram `actor=<admin_user_id>` (via `CurrentAdmin`).
@@ -83,10 +83,10 @@ Detalhes técnicos de cada sub-projeto em [`docs/superpowers/specs/`](./docs/sup
 ## Métricas
 
 ```
-✅ 159 testes backend (JUnit 5 + Testcontainers)
-✅ 268 testes frontend (Vitest + Testing Library)
-✅ 6 migrations Flyway
-✅ 84 produtos + 7 categorias seedados
+✅ 162 testes backend (JUnit 5 + Testcontainers)
+✅ 270 testes frontend (Vitest + Testing Library)
+✅ 8 migrations Flyway
+✅ 83 produtos + 7 categorias seedados
 ✅ 39 bairros de delivery configurados
 ✅ Build de produção: 15 rotas estáticas
 ```
